@@ -5,6 +5,48 @@ let raf = null;
 let elapsed = 0;
 let running = false;
 
+
+
+
+
+function randomScramble(len=20){
+  const faces = ['R','L','U','D','F','B'];
+  const suffix = ['','\'','2'];
+  let out = [];
+  for(let i=0;i<len;i++){
+    let move = faces[Math.floor(Math.random()*faces.length)];
+    let suf = suffix[Math.floor(Math.random()*suffix.length)];
+    // evitar repetir misma cara seguida
+    if(i>0 && out[i-1][0] === move){ i--; continue; }
+    out.push(move + suf);
+  }
+  return out.join(' ');
+}
+
+function newScramble(){
+  $('scramble').textContent = randomScramble(20);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  $('start').addEventListener('click', start);
+  $('stop').addEventListener('click', stop);
+  $('reset').addEventListener('click', reset);
+  $('new-scramble').addEventListener('click', newScramble);
+
+  document.addEventListener('keydown', e => {
+    if(e.code === 'Space'){ e.preventDefault(); running ? stop() : start(); }
+    if(e.code === 'Enter'){ newScramble(); }
+  });
+
+  newScramble();
+  update();
+});
+
+
+
+
+
+
 function format(ms){
   const s = Math.floor(ms/1000);
   const min = Math.floor(s/60);
