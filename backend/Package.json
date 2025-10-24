@@ -1,0 +1,19 @@
+{
+  "name": "timer-app",
+  "version": "0.1.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "compile:java": "javac -d bin *.java",
+    "package:linux": "electron-packager . Timer --platform=linux --arch=x64 --out=dist --overwrite"
+  },
+  "devDependencies": {
+    "electron": "^26.0.0"
+  }
+}
+
+
+
+
+
+

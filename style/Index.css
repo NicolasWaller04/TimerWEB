@@ -1,0 +1,123 @@
+:root {
+  --bg: #0f1724;
+  --card: #0b1220;
+  --accent: #60a5fa;
+  --muted: #94a3b8;
+  --text: #e6eef8;
+  --gradient-start: #061020;
+  --gradient-end: #081827;
+}
+
+* {
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Inter, Segoe UI, system-ui, Roboto, Helvetica, Arial;
+  background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  width: 380px;
+  padding: 32px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.1));
+  box-shadow: 
+    0 8px 40px rgba(2,6,23,0.7),
+    inset 0 1px 1px rgba(255,255,255,0.1);
+  text-align: center;
+  backdrop-filter: blur(10px);
+  transform: translateY(0);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 
+    0 12px 50px rgba(2,6,23,0.8),
+    inset 0 1px 1px rgba(255,255,255,0.1);
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 24px;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.scramble {
+  font-size: 15px;
+  color: var(--muted);
+  margin-bottom: 16px;
+  min-height: 1.4em;
+  padding: 8px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 8px;
+}
+
+.time {
+  font-weight: 800;
+  font-size: 48px;
+  margin: 12px 0 24px;
+  color: var(--accent);
+  text-shadow: 0 0 20px rgba(96,165,250,0.3);
+  letter-spacing: 1px;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.controls button {
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: linear-gradient(180deg, #162033, #0f172b);
+  color: var(--text);
+  cursor: pointer;
+  box-shadow: 
+    0 4px 12px rgba(0,0,0,0.3),
+    inset 0 -2px 0 rgba(0,0,0,0.2);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transform: translateY(0);
+  transition: all 0.2s ease;
+}
+
+.controls button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: linear-gradient(180deg, #1c2842, #131c35);
+  box-shadow: 
+    0 6px 16px rgba(0,0,0,0.4),
+    inset 0 -2px 0 rgba(0,0,0,0.2);
+}
+
+.controls button:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 
+    0 2px 8px rgba(0,0,0,0.3),
+    inset 0 -1px 0 rgba(0,0,0,0.2);
+}
+
+.controls button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.notes {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+  opacity: 0.8;
+}

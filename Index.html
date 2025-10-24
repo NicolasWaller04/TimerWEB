@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Timer</title>
+  <link rel="stylesheet" href="style/Index.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Timer</h1>
+    <div id="scramble" class="scramble">—</div>
+
+    <div id="time" class="time">00:00.000</div>
+
+    <div class="controls">
+      <button id="start">Iniciar</button>
+      <button id="stop" disabled>Detener</button>
+      <button id="reset">Reiniciar</button>
+      <button id="new-scramble">Nueva mezcla</button>
+    </div>
+
+    <div class="notes">Espacio: iniciar/detener · Enter: nueva mezcla</div>
+  </main>
+
+  <script src="Js/app.js"></script>
+  <script src="Js/Index.js"></script>
+  <script src="Js/mezcla.js"></script>
+  <script src="Js/tiempo.js"></script>
+
+</body>
+</html>
